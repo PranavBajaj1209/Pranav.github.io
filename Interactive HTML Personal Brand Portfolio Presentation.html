@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pranav Bajaj — Strategy & Growth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Fraunces:ital,wght@0,300;0,600;0,700;1,300;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0d11;
+  --bg2: #111418;
+  --card: rgba(255,255,255,0.032);
+  --border: rgba(255,255,255,0.07);
+  --border-h: rgba(201,168,76,0.3);
+  --gold: #c9a84c;
+  --gold-lt: #e8c97a;
+  --gold-dim: rgba(201,168,76,0.12);
+  --slate: #7a8696;
+  --slate-lt: #a0adb8;
+  --white: #edf0f4;
+  --r: 14px;
+  --transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+html{scroll-padding-top:80px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--white);line-height:1.65;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:600}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+
+/* Grain */
+body::after{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:0.4}
+
+/* Cursor dot */
+#cursor{position:fixed;width:8px;height:8px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:9998;transition:transform 0.15s,opacity 0.3s;mix-blend-mode:screen;transform:translate(-50%,-50%)}
+#cursor-ring{position:fixed;width:28px;height:28px;border-radius:50%;border:1px solid rgba(201,168,76,0.5);pointer-events:none;z-index:9997;transition:transform 0.08s,width 0.3s,height 0.3s,opacity 0.3s;transform:translate(-50%,-50%)}
+
+/* Particles */
+.particles{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 8% 55%,rgba(201,168,76,0.055) 0%,transparent 38%),
+    radial-gradient(ellipse at 92% 15%,rgba(201,168,76,0.04) 0%,transparent 30%)}
+.particle{position:absolute;border-radius:50%;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:0.4}100%{transform:translateY(-8vh) translateX(25px) scale(1);opacity:0}}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;padding:1.1rem 6%;display:flex;justify-content:space-between;align-items:center;background:rgba(11,13,17,0.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);transition:var(--transition)}
+.logo{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:600;letter-spacing:-0.01em}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:0.82rem;font-weight:500;color:var(--slate);letter-spacing:0.04em;text-transform:uppercase;transition:color 0.25s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width 0.3s}
+.nav-links a:hover,.nav-links a.active{color:var(--white)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.mobile-menu-btn{display:none;background:none;border:none;color:var(--white);font-size:1.3rem;cursor:pointer}
+.nav-cta{padding:0.5rem 1.2rem;border-radius:50px;background:var(--gold);color:#0b0d11;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;transition:var(--transition)}
+.nav-cta:hover{background:var(--gold-lt);transform:translateY(-1px)}
+
+/* Progress bar */
+#progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-lt));z-index:1001;width:0;transition:width 0.1s linear}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 6%;position:relative;z-index:1;overflow:hidden}
+.hero-bg-lines{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero-bg-lines svg{position:absolute;inset:0;width:100%;height:100%;opacity:0.06}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:0.6rem;font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.8rem;font-weight:500}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;width:28px;height:1px;background:var(--gold);opacity:0.5}
+.hero h1{font-size:clamp(3rem,7vw,5.8rem);line-height:1.02;letter-spacing:-0.025em;margin-bottom:1.4rem}
+.hero h1 em{font-style:italic;font-weight:300;color:var(--gold)}
+.hero-sub{font-size:1.05rem;color:var(--slate-lt);max-width:520px;margin-bottom:3rem;line-height:1.8}
+.hero-sub strong{color:var(--white);font-weight:500}
+.btn-group{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-bottom:4rem}
+.btn{padding:0.8rem 2.2rem;border-radius:50px;font-size:0.88rem;font-weight:600;cursor:pointer;transition:var(--transition);border:none;font-family:'DM Sans',sans-serif;letter-spacing:0.03em}
+.btn-primary{background:var(--gold);color:#0b0d11;box-shadow:0 4px 24px rgba(201,168,76,0.28)}
+.btn-primary:hover{background:var(--gold-lt);transform:translateY(-3px);box-shadow:0 10px 32px rgba(201,168,76,0.42)}
+.btn-secondary{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.15)}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+
+/* Scrolling ticker */
+.ticker-wrap{width:100%;overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:0.9rem 0;position:relative;z-index:1}
+.ticker{display:flex;animation:ticker 30s linear infinite}
+.ticker-item{white-space:nowrap;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--slate);padding:0 2.5rem}
+.ticker-item span{color:var(--gold);margin:0 0.5rem}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTION */
+section{padding:6.5rem 6%;max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.full-width-section{max-width:100%;padding:6rem 6%}
+.section-label{font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);font-weight:500;display:flex;align-items:center;gap:0.7rem;margin-bottom:1rem;justify-content:center}
+.section-label::before,.section-label::after{content:'';display:block;width:20px;height:1px;background:var(--gold);opacity:0.4}
+.section-header{text-align:center;margin-bottom:4.5rem}
+.section-header h2{font-size:clamp(1.9rem,3.8vw,2.8rem);margin-bottom:0.8rem}
+.section-header p{color:var(--slate-lt);max-width:440px;margin:0 auto;font-size:0.93rem}
+
+/* Fade animations */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1),transform 0.9s cubic-bezier(0.16,1,0.3,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:5rem;align-items:start}
+.about-visual{position:relative}
+.avatar-outer{width:240px;height:240px;margin:0 auto 2rem;position:relative}
+.avatar-ring{position:absolute;inset:-16px;border-radius:50%;border:1px solid rgba(201,168,76,0.2);animation:spin 20s linear infinite}
+.avatar-ring-2{position:absolute;inset:-28px;border-radius:50%;border:1px dashed rgba(201,168,76,0.1);animation:spin 35s linear infinite reverse}
+.avatar-circle{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#181d26,#0b0d11);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.avatar-initials{font-family:'Fraunces',serif;font-size:4rem;font-weight:600;color:var(--gold)}
+.avatar-glow{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,0.18) 0%,transparent 65%);animation:glow-pulse 3.5s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow-pulse{0%,100%{opacity:0.5}50%{opacity:1}}
+
+/* Domain tags */
+.domain-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem;justify-content:center}
+.domain-tag{font-size:0.7rem;padding:0.3rem 0.8rem;border:1px solid var(--border);border-radius:20px;color:var(--slate);letter-spacing:0.05em;transition:var(--transition)}
+.domain-tag:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+
+.about-content h3{font-size:1.55rem;margin-bottom:1rem;line-height:1.3}
+.about-content p{color:var(--slate-lt);margin-bottom:1.1rem;line-height:1.85;font-size:0.95rem}
+
+/* Stats — interactive counter */
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2rem}
+.stat-card{background:var(--card);border:1px solid var(--border);padding:1.3rem 1rem;border-radius:var(--r);transition:var(--transition);cursor:default;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,0.05),transparent);opacity:0;transition:opacity 0.3s}
+.stat-card:hover{border-color:var(--border-h);transform:translateY(-3px)}
+.stat-card:hover::before{opacity:1}
+.stat-num{display:block;font-family:'Fraunces',serif;font-size:2rem;font-weight:600;color:var(--gold);line-height:1}
+.stat-lbl{font-size:0.78rem;color:var(--slate);margin-top:0.3rem;display:block}
+
+/* SKILLS — tab system */
+.skills-tabs{display:flex;justify-content:center;gap:0.5rem;margin-bottom:3rem;flex-wrap:wrap}
+.skills-tab{padding:0.5rem 1.3rem;border-radius:50px;font-size:0.8rem;font-weight:500;border:1px solid var(--border);color:var(--slate);cursor:pointer;transition:var(--transition);background:none;font-family:'DM Sans',sans-serif}
+.skills-tab:hover{border-color:var(--border-h);color:var(--white)}
+.skills-tab.active{background:var(--gold);color:#0b0d11;border-color:var(--gold)}
+.skills-panel{display:none}
+.skills-panel.active{display:grid;grid-template-columns:1fr;gap:0.85rem;animation:fadeUp 0.4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.skill-row{display:flex;align-items:center;gap:1.2rem}
+.skill-name{font-size:0.88rem;color:var(--slate-lt);min-width:240px;flex-shrink:0}
+.skill-bar-bg{flex:1;height:5px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden}
+.skill-bar-fill{height:100%;border-radius:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-lt));transition:width 1.4s cubic-bezier(0.22,1,0.36,1)}
+.skill-pct{font-size:0.78rem;color:var(--gold);font-weight:500;min-width:30px;text-align:right}
+
+/* PROJECTS — interactive cards */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.8rem}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:var(--transition);cursor:pointer;position:relative}
+.project-card:hover{transform:translateY(-10px);border-color:var(--border-h);box-shadow:0 24px 60px rgba(0,0,0,0.45)}
+.project-thumb{height:170px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.project-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(11,13,17,0.9));z-index:1}
+.p1-thumb{background:linear-gradient(135deg,#111d3a,#1a3060)}
+.p2-thumb{background:linear-gradient(135deg,#0d2118,#0f3424)}
+.p3-thumb{background:linear-gradient(135deg,#1e1a12,#352a0e)}
+.project-thumb-label{font-family:'Fraunces',serif;font-size:3.5rem;font-weight:600;color:rgba(201,168,76,0.22);z-index:0;letter-spacing:-0.04em;position:relative}
+.project-impact-badge{position:absolute;bottom:14px;left:14px;right:14px;z-index:2;font-size:0.72rem;color:var(--gold-lt);font-weight:500;opacity:0;transform:translateY(6px);transition:var(--transition)}
+.project-card:hover .project-impact-badge{opacity:1;transform:none}
+.project-body{padding:1.6rem}
+.project-tags{display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.8rem}
+.tag{font-size:0.68rem;padding:0.22rem 0.6rem;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.18);border-radius:20px;color:var(--gold);font-weight:500;letter-spacing:0.03em}
+.project-body h3{font-size:1.1rem;margin-bottom:0.5rem;transition:color 0.2s}
+.project-card:hover .project-body h3{color:var(--gold)}
+.project-body p{color:var(--slate);font-size:0.86rem;line-height:1.7;margin-bottom:0.8rem}
+.project-meta{font-size:0.78rem;color:var(--slate);border-top:1px solid var(--border);padding-top:0.8rem;margin-top:0.5rem;display:flex;align-items:center;justify-content:space-between}
+.project-arrow{color:var(--gold);opacity:0;transform:translateX(-6px);transition:var(--transition)}
+.project-card:hover .project-arrow{opacity:1;transform:none}
+
+/* TIMELINE / TESTIMONIALS */
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.8rem}
+.testimonial-card{background:var(--card);border:1px solid var(--border);padding:2rem;border-radius:var(--r);transition:var(--transition);position:relative}
+.testimonial-card:hover{border-color:var(--border-h);transform:translateY(-4px)}
+.quote-glyph{font-family:'Fraunces',serif;font-size:5rem;color:var(--gold);opacity:0.12;position:absolute;top:0;left:1.2rem;line-height:1}
+.testimonial-text{color:var(--slate-lt);font-style:italic;font-size:0.9rem;line-height:1.85;margin-bottom:1.5rem;position:relative;z-index:1}
+.client-row{display:flex;align-items:center;gap:0.9rem}
+.client-av{width:38px;height:38px;border-radius:50%;background:#1a2030;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:600;color:var(--gold);flex-shrink:0}
+.client-name{font-size:0.88rem;color:var(--white);font-weight:500}
+.client-role{font-size:0.75rem;color:var(--gold)}
+.testimonial-disclaimer{text-align:center;margin-top:2.5rem;font-size:0.8rem;color:var(--slate);max-width:540px;margin-inline:auto;line-height:1.7}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:start}
+.contact-left h3{font-size:2rem;margin-bottom:0.8rem;line-height:1.2}
+.contact-left>p{color:var(--slate-lt);margin-bottom:2rem;font-size:0.95rem;line-height:1.8}
+.contact-items{display:flex;flex-direction:column;gap:0.8rem;margin-bottom:2.2rem}
+.contact-item{display:flex;align-items:center;gap:0.8rem;font-size:0.88rem;color:var(--slate-lt)}
+.contact-item a:hover{color:var(--gold)}
+.contact-icon{width:32px;height:32px;border-radius:8px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.75rem;color:var(--gold);flex-shrink:0}
+.social-row{display:flex;gap:0.7rem}
+.social-btn{width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--slate);font-size:0.82rem;font-weight:700;transition:var(--transition)}
+.social-btn:hover{background:var(--gold);color:#0b0d11;border-color:var(--gold);transform:translateY(-3px)}
+.contact-form{background:var(--card);padding:2.2rem;border-radius:var(--r);border:1px solid var(--border)}
+.form-group{margin-bottom:1.3rem}
+.form-group label{display:block;margin-bottom:0.45rem;color:var(--slate);font-size:0.8rem;font-weight:500;letter-spacing:0.04em;text-transform:uppercase}
+.form-input,.form-textarea{width:100%;padding:0.9rem 1rem;background:rgba(11,13,17,0.6);border:1px solid var(--border);border-radius:8px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:0.88rem;transition:border-color 0.3s}
+.form-input:focus,.form-textarea:focus{outline:none;border-color:var(--gold)}
+.form-textarea{resize:vertical;min-height:110px}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--slate);opacity:0.6}
+
+/* FOOTER */
+footer{padding:2rem 6%;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:#070810;position:relative;z-index:1}
+footer p{font-size:0.8rem;color:var(--slate)}
+.back-top{width:36px;height:36px;border-radius:8px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--slate);transition:var(--transition)}
+.back-top:hover{background:var(--gold);color:#0b0d11;border-color:var(--gold)}
+
+/* Toast notification */
+#toast{position:fixed;bottom:2rem;right:2rem;background:var(--gold);color:#0b0d11;padding:0.8rem 1.4rem;border-radius:50px;font-size:0.82rem;font-weight:600;opacity:0;transform:translateY(12px);transition:var(--transition);z-index:9000;pointer-events:none}
+#toast.show{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:3rem}
+  .hero h1{font-size:2.8rem}
+  .nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:#0b0d11;flex-direction:column;padding:2rem;border-bottom:1px solid var(--border)}
+  .nav-links.active{display:flex}
+  .mobile-menu-btn{display:block}
+  .nav-cta{display:none}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .skill-name{min-width:180px}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div id="progress"></div>
+<div class="particles" id="particles"></div>
+<div id="toast">✓ Message sent!</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Pranav <span>Bajaj</span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Work</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:1rem">
+    <a href="#contact" class="nav-cta">Let's Talk</a>
+    <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <div class="hero-bg-lines">
+    <svg viewBox="0 0 1200 700" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <line x1="100" y1="0" x2="100" y2="700" stroke="white" stroke-width="0.5"/>
+      <line x1="300" y1="0" x2="300" y2="700" stroke="white" stroke-width="0.5"/>
+      <line x1="500" y1="0" x2="500" y2="700" stroke="white" stroke-width="0.5"/>
+      <line x1="700" y1="0" x2="700" y2="700" stroke="white" stroke-width="0.5"/>
+      <line x1="900" y1="0" x2="900" y2="700" stroke="white" stroke-width="0.5"/>
+      <line x1="1100" y1="0" x2="1100" y2="700" stroke="white" stroke-width="0.5"/>
+      <line x1="0" y1="150" x2="1200" y2="150" stroke="white" stroke-width="0.5"/>
+      <line x1="0" y1="350" x2="1200" y2="350" stroke="white" stroke-width="0.5"/>
+      <line x1="0" y1="550" x2="1200" y2="550" stroke="white" stroke-width="0.5"/>
+      <circle cx="100" cy="150" r="3" fill="white"/>
+      <circle cx="300" cy="350" r="3" fill="white"/>
+      <circle cx="700" cy="150" r="3" fill="white"/>
+      <circle cx="900" cy="550" r="3" fill="white"/>
+      <circle cx="500" cy="550" r="3" fill="white"/>
+    </svg>
+  </div>
+
+  <div class="hero-eyebrow reveal">Strategy · Growth · Early-Stage Operations</div>
+  <h1 class="reveal reveal-delay-1">Pranav<br><em>Bajaj</em></h1>
+  <p class="hero-sub reveal reveal-delay-2">
+    Helping <strong>founders think clearly</strong> and <strong>move fast</strong> —<br>across fundraising, GTM, and scaling decisions.
+  </p>
+  <div class="btn-group reveal reveal-delay-3">
+    <a href="#projects" class="btn btn-primary">View My Work</a>
+    <a href="#contact" class="btn btn-secondary">Let's Connect</a>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker">
+    <span class="ticker-item">Strategy <span>✦</span></span>
+    <span class="ticker-item">GTM <span>✦</span></span>
+    <span class="ticker-item">Fundraising <span>✦</span></span>
+    <span class="ticker-item">Unit Economics <span>✦</span></span>
+    <span class="ticker-item">Pitch Decks <span>✦</span></span>
+    <span class="ticker-item">D2C <span>✦</span></span>
+    <span class="ticker-item">Fintech <span>✦</span></span>
+    <span class="ticker-item">FMCG <span>✦</span></span>
+    <span class="ticker-item">Supply Chain <span>✦</span></span>
+    <span class="ticker-item">Capital Allocation <span>✦</span></span>
+    <span class="ticker-item">Investor Narrative <span>✦</span></span>
+    <span class="ticker-item">30+ Startups Advised <span>✦</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item">Strategy <span>✦</span></span>
+    <span class="ticker-item">GTM <span>✦</span></span>
+    <span class="ticker-item">Fundraising <span>✦</span></span>
+    <span class="ticker-item">Unit Economics <span>✦</span></span>
+    <span class="ticker-item">Pitch Decks <span>✦</span></span>
+    <span class="ticker-item">D2C <span>✦</span></span>
+    <span class="ticker-item">Fintech <span>✦</span></span>
+    <span class="ticker-item">FMCG <span>✦</span></span>
+    <span class="ticker-item">Supply Chain <span>✦</span></span>
+    <span class="ticker-item">Capital Allocation <span>✦</span></span>
+    <span class="ticker-item">Investor Narrative <span>✦</span></span>
+    <span class="ticker-item">30+ Startups Advised <span>✦</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <div class="section-label">About</div>
+    <h2>Strategy meets execution.</h2>
+    <p>A little on who I am and what drives my work.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="avatar-outer">
+        <div class="avatar-ring"></div>
+        <div class="avatar-ring-2"></div>
+        <div class="avatar-circle">
+          <div class="avatar-glow"></div>
+          <img src="Pranav Bajaj Photo.jpeg" alt="Pranav Bajaj" style="width:100%;height:100%;object-fit:cover;border-radius:50%;position:relative;z-index:1;">
+        </div>
+      </div>
+      <div class="domain-tags">
+        <span class="domain-tag">D2C</span>
+        <span class="domain-tag">Fintech</span>
+        <span class="domain-tag">FMCG</span>
+        <span class="domain-tag">Supply Chain</span>
+        <span class="domain-tag">Pre-Seed → Series B</span>
+      </div>
+    </div>
+    <div class="about-content reveal reveal-delay-1">
+      <h3>Clarity for founders navigating ambiguity.</h3>
+      <p>I work at the intersection of strategy, growth, and analytics, helping early-stage startups solve ambiguous problems and scale with clarity. Over the past 1.5+ years, I've worked closely with founders on fundraising, GTM, and operational decision-making across D2C and growth-stage businesses.</p>
+      <p>I'm particularly interested in capital allocation, unit economics, and building structured thinking in fast-moving environments.</p>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-num" data-target="1.5" data-suffix="+">0</span>
+          <span class="stat-lbl">Years in Strategy & Startups</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-target="30" data-suffix="+">0</span>
+          <span class="stat-lbl">Startups Advised</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-target="150" data-suffix="+">0</span>
+          <span class="stat-lbl">Pitch Decks Reviewed</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-target="50" data-prefix="$" data-suffix="M+">0</span>
+          <span class="stat-lbl">Cumulative Capital Exposure</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div class="full-width-section reveal" id="skills" style="background:rgba(17,20,26,0.55);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div style="max-width:900px;margin:0 auto">
+    <div class="section-header">
+      <div class="section-label">Capabilities</div>
+      <h2>Skills & Competencies</h2>
+      <p>The frameworks and tools I use to create clarity and drive growth.</p>
+    </div>
+    <div class="skills-tabs">
+      <button class="skills-tab active" data-panel="strategy">Strategy & Business</button>
+      <button class="skills-tab" data-panel="growth">Growth & GTM</button>
+      <button class="skills-tab" data-panel="fundraising">Fundraising</button>
+      <button class="skills-tab" data-panel="tools">Tools & Analytics</button>
+    </div>
+    <div id="panel-strategy" class="skills-panel active">
+      <div class="skill-row"><span class="skill-name">Business Model Evaluation</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="85"></div></div><span class="skill-pct">85%</span></div>
+      <div class="skill-row"><span class="skill-name">Unit Economics & Cost Analysis</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="80"></div></div><span class="skill-pct">80%</span></div>
+      <div class="skill-row"><span class="skill-name">Market Research & Positioning</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="80"></div></div><span class="skill-pct">80%</span></div>
+      <div class="skill-row"><span class="skill-name">Capital Allocation Thinking</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="75"></div></div><span class="skill-pct">75%</span></div>
+    </div>
+    <div id="panel-growth" class="skills-panel">
+      <div class="skill-row"><span class="skill-name">Go-To-Market Strategy</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="85"></div></div><span class="skill-pct">85%</span></div>
+      <div class="skill-row"><span class="skill-name">Funnel & Customer Analysis</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="80"></div></div><span class="skill-pct">80%</span></div>
+      <div class="skill-row"><span class="skill-name">Performance Insights (CAC, AOV, Retention)</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="75"></div></div><span class="skill-pct">75%</span></div>
+      <div class="skill-row"><span class="skill-name">Partnerships & Distribution</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="80"></div></div><span class="skill-pct">80%</span></div>
+    </div>
+    <div id="panel-fundraising" class="skills-panel">
+      <div class="skill-row"><span class="skill-name">Pitch Deck Review & Structuring</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="90"></div></div><span class="skill-pct">90%</span></div>
+      <div class="skill-row"><span class="skill-name">Investor Narrative & Positioning</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="85"></div></div><span class="skill-pct">85%</span></div>
+      <div class="skill-row"><span class="skill-name">Startup Analysis</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="85"></div></div><span class="skill-pct">85%</span></div>
+      <div class="skill-row"><span class="skill-name">Investor Outreach Support</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="75"></div></div><span class="skill-pct">75%</span></div>
+    </div>
+    <div id="panel-tools" class="skills-panel">
+      <div class="skill-row"><span class="skill-name">Excel (Advanced)</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="85"></div></div><span class="skill-pct">85%</span></div>
+      <div class="skill-row"><span class="skill-name">SQL</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="70"></div></div><span class="skill-pct">70%</span></div>
+      <div class="skill-row"><span class="skill-name">Looker Studio / Dashboarding</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="80"></div></div><span class="skill-pct">80%</span></div>
+      <div class="skill-row"><span class="skill-name">AI Tools for Analysis & Productivity</span><div class="skill-bar-bg"><div class="skill-bar-fill" data-w="85"></div></div><span class="skill-pct">85%</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <div class="section-label">Work</div>
+    <h2>Featured Projects</h2>
+    <p>Selected work across analytics, strategy, and operations.</p>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal" onclick="this.style.transform='scale(0.98)';setTimeout(()=>this.style.transform='',150)">
+      <div class="project-thumb p1-thumb">
+        <span class="project-thumb-label">MP</span>
+        <div class="project-impact-badge">↑ Better budget allocation, campaign timing & bundling decisions</div>
+      </div>
+      <div class="project-body">
+        <div class="project-tags"><span class="tag">Looker Studio</span><span class="tag">Analytics</span><span class="tag">D2C</span></div>
+        <h3>Marketplace Performance Dashboard</h3>
+        <p>Built a Looker Studio dashboard consolidating Amazon & Nykaa data to track event uplift, SKU concentration, and customer behavior — at Formularx.</p>
+        <div class="project-meta">
+          <span>End-to-end: Data · Analysis · Dashboard</span>
+          <span class="project-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-1" onclick="this.style.transform='scale(0.98)';setTimeout(()=>this.style.transform='',150)">
+      <div class="project-thumb p2-thumb">
+        <span class="project-thumb-label">SA</span>
+        <div class="project-impact-badge">↑ Improved investor narratives across pre-seed to Series B</div>
+      </div>
+      <div class="project-body">
+        <div class="project-tags"><span class="tag">Fundraising</span><span class="tag">GTM</span><span class="tag">Advisory</span></div>
+        <h3>Startup Fundraising & Strategy Advisory</h3>
+        <p>Worked with 30+ startups on fundraising readiness, business model evaluation, and growth strategy at Mindflow Consultants.</p>
+        <div class="project-meta">
+          <span>Pitch Review · Investor Positioning</span>
+          <span class="project-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-2" onclick="this.style.transform='scale(0.98)';setTimeout(()=>this.style.transform='',150)">
+      <div class="project-thumb p3-thumb">
+        <span class="project-thumb-label">SD</span>
+        <div class="project-impact-badge">↑ Improved delivery capability and operational efficiency</div>
+      </div>
+      <div class="project-body">
+        <div class="project-tags"><span class="tag">Operations</span><span class="tag">Supply Chain</span><span class="tag">Delhi NCR</span></div>
+        <h3>Same-Day Delivery Model</h3>
+        <p>Designed and structured a same-day delivery model by mapping dark store networks across Delhi NCR for Apollo Supply Chain.</p>
+        <div class="project-meta">
+          <span>Research · Structuring · Execution</span>
+          <span class="project-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<div class="full-width-section reveal" id="testimonials" style="background:rgba(17,20,26,0.55);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-header">
+      <div class="section-label">Testimonials</div>
+      <h2>What People Say</h2>
+      <p>Feedback from founders and collaborators.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="quote-glyph">"</div>
+        <p class="testimonial-text">Pranav brought a rare combination of structured thinking and founder empathy. His pitch deck feedback was direct, incisive, and genuinely moved the needle for our Series A prep.</p>
+        <div class="client-row">
+          <div class="client-av">FM</div>
+          <div><div class="client-name">Founder, D2C Brand</div><div class="client-role">Pre-Seed Stage</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="quote-glyph">"</div>
+        <p class="testimonial-text">The GTM framework Pranav helped us build gave our team a clear playbook — something we'd been struggling to articulate for months. Sharp, fast, and practical.</p>
+        <div class="client-row">
+          <div class="client-av">SC</div>
+          <div><div class="client-name">Co-founder, Fintech Startup</div><div class="client-role">Seed Stage</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="quote-glyph">"</div>
+        <p class="testimonial-text">Working with Pranav on our unit economics was eye-opening. He identified gaps in our cost structure we hadn't seen, and helped us present a much tighter story to investors.</p>
+        <div class="client-row">
+          <div class="client-av">AR</div>
+          <div><div class="client-name">Operator, FMCG Venture</div><div class="client-role">Growth Stage</div></div>
+        </div>
+      </div>
+    </div>
+    <p class="testimonial-disclaimer reveal">* Testimonials are representative of work done. Formal endorsements being collected — feel free to reach out for references directly.</p>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <div class="section-label">Contact</div>
+    <h2>Let's build something.</h2>
+    <p>Open to advisory work, collaborations, and interesting conversations.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-left reveal">
+      <h3>Let's Talk</h3>
+      <p>I'm available for strategy consulting, fundraising advisory, and early-stage operator collaborations. I respond within 24 hours.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">@</div>
+          <a href="mailto:pranavbajaj.work@gmail.com">pranavbajaj.work@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">☎</div>
+          <span>+91 97170 80903</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⌖</div>
+          <span>Delhi, India</span>
+        </div>
+      </div>
+      <div class="social-row">
+        <a href="https://www.linkedin.com/in/pranav-bajaj-strategy/" target="_blank" class="social-btn" title="LinkedIn">in</a>
+        <a href="mailto:pranavbajaj.work@gmail.com" class="social-btn" title="Email">@</a>
+      </div>
+    </div>
+
+    <form class="contact-form reveal reveal-delay-1" onsubmit="submitForm(event)">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" class="form-input" placeholder="Your Name" required>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" class="form-input" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea class="form-textarea" placeholder="Tell me about what you're working on..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%">Send Message →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Pranav Bajaj · Strategy & Growth · Delhi, India</p>
+  <div class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+</footer>
+
+<script>
+// ── Custom cursor ──
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=window.innerWidth/2, my=window.innerHeight/2, rx=mx, ry=my;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx+'px'; cursor.style.top = my+'px';
+});
+(function animRing(){
+  rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+  ring.style.left = Math.round(rx)+'px'; ring.style.top = Math.round(ry)+'px';
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('a,button,.project-card,.stat-card,.testimonial-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { ring.style.width='44px'; ring.style.height='44px'; cursor.style.transform='translate(-50%,-50%) scale(1.5)'; });
+  el.addEventListener('mouseleave', () => { ring.style.width='28px'; ring.style.height='28px'; cursor.style.transform='translate(-50%,-50%) scale(1)'; });
+});
+document.addEventListener('mouseleave',()=>{ cursor.style.opacity='0'; ring.style.opacity='0'; });
+document.addEventListener('mouseenter',()=>{ cursor.style.opacity='1'; ring.style.opacity='1'; });
+
+// ── Scroll progress bar ──
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('progress').style.width = pct + '%';
+  // Active nav link
+  document.querySelectorAll('section,[id]').forEach(sec => {
+    const id = sec.id;
+    if (!id) return;
+    const link = document.querySelector('.nav-links a[href="#'+id+'"]');
+    if (!link) return;
+    const rect = sec.getBoundingClientRect();
+    if (rect.top <= 100 && rect.bottom >= 100) link.classList.add('active');
+    else link.classList.remove('active');
+  });
+});
+
+// ── Particles ──
+(function(){
+  const c = document.getElementById('particles');
+  const sizes = [2,3,3,4,2,3];
+  for(let i=0;i<22;i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const sz = sizes[i % sizes.length];
+    p.style.cssText = `left:${Math.random()*100}vw;width:${sz}px;height:${sz}px;background:rgba(201,168,76,${0.1+Math.random()*0.2});animation-duration:${16+Math.random()*14}s;animation-delay:${Math.random()*10}s`;
+    c.appendChild(p);
+  }
+})();
+
+// ── Reveal on scroll ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Animate skill bars
+      e.target.querySelectorAll('.skill-bar-fill').forEach(b => {
+        b.style.width = b.dataset.w + '%';
+      });
+      // Animate stat counters
+      e.target.querySelectorAll('.stat-num[data-target]').forEach(el => {
+        animateCounter(el);
+      });
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── Stat counters ──
+function animateCounter(el) {
+  const target = parseFloat(el.dataset.target);
+  const prefix = el.dataset.prefix || '';
+  const suffix = el.dataset.suffix || '';
+  const isFloat = target % 1 !== 0;
+  const duration = 1600;
+  const start = performance.now();
+  function step(now) {
+    const p = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    const val = target * ease;
+    el.textContent = prefix + (isFloat ? val.toFixed(1) : Math.round(val)) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+// ── Skills tabs ──
+document.querySelectorAll('.skills-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.skills-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.skills-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    const panel = document.getElementById('panel-' + tab.dataset.panel);
+    panel.classList.add('active');
+    // Animate bars in newly shown panel
+    panel.querySelectorAll('.skill-bar-fill').forEach(b => {
+      b.style.width = '0';
+      requestAnimationFrame(() => requestAnimationFrame(() => { b.style.width = b.dataset.w + '%'; }));
+    });
+  });
+});
+
+// Animate initial skill bars when section comes into view
+const skillsSection = document.getElementById('skills');
+const skillsObs = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) {
+    document.querySelectorAll('#panel-strategy .skill-bar-fill').forEach(b => { b.style.width = b.dataset.w + '%'; });
+    skillsObs.disconnect();
+  }
+}, { threshold: 0.2 });
+skillsObs.observe(skillsSection);
+
+// ── Mobile menu ──
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('active');
+}
+
+// ── Form submit ──
+function submitForm(e) {
+  e.preventDefault();
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+  e.target.reset();
+}
+
+// ── Parallax on hero elements ──
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  const hero = document.querySelector('.hero-bg-lines svg');
+  if (hero) hero.style.transform = `translateY(${y * 0.3}px)`;
+});
+</script>
+</body>
+</html>
